@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISC Training Game - CSKH</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Intro Screen -->
+        <section id="intro-screen" class="screen active">
+            <div class="glass-panel">
+                <div class="badge">Đào tạo L&D</div>
+                <h1>Thử Thách DISC<br><span class="highlight">Chăm Sóc Khách Hàng</span></h1>
+                <p class="subtitle">Nâng cao kỹ năng nhận diện tính cách khách hàng để giao tiếp hiệu quả hơn.</p>
+                
+                <div class="disc-overview">
+                    <div class="disc-item d-color">
+                        <h3>D (Dominance)</h3>
+                        <p>Thống trị, quyết đoán, hướng tới kết quả.</p>
+                    </div>
+                    <div class="disc-item i-color">
+                        <h3>I (Influence)</h3>
+                        <p>Ảnh hưởng, nhiệt tình, thích giao tiếp.</p>
+                    </div>
+                    <div class="disc-item s-color">
+                        <h3>S (Steadiness)</h3>
+                        <p>Kiên định, điềm tĩnh, đề cao sự an toàn.</p>
+                    </div>
+                    <div class="disc-item c-color">
+                        <h3>C (Conscientiousness)</h3>
+                        <p>Tuân thủ, logic, cần chi tiết và chính xác.</p>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="btn primary-btn mt-4">Bắt Đầu Thử Thách <span>→</span></button>
+            </div>
+        </section>
+
+        <!-- Scenario Screen -->
+        <section id="scenario-screen" class="screen">
+            <div class="game-header">
+                <div class="level-info">
+                    <span id="level-badge" class="badge level-badge">Tầng 1 - Dễ</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="stats">
+                    <span id="question-counter">Tình huống 1</span>
+                    <span id="score-display">Điểm: 0</span>
+                </div>
+            </div>
+
+            <!-- Skills Panel -->
+            <div class="skills-panel glass-panel">
+                <h4>Kỹ năng Hỗ trợ</h4>
+                <div class="skills-container">
+                    <button class="skill-btn" id="skill-hint" disabled>
+                        <span class="skill-icon">💡</span>
+                        <span class="skill-name">Gợi ý phân tích</span>
+                        <span class="skill-cost">(Mở ở Tầng 2)</span>
+                    </button>
+                    <button class="skill-btn" id="skill-5050" disabled>
+                        <span class="skill-icon">✂️</span>
+                        <span class="skill-name">Loại trừ 50/50</span>
+                        <span class="skill-cost">(Mở ở Tầng 3)</span>
+                    </button>
+                    <button class="skill-btn" id="skill-time" disabled>
+                        <span class="skill-icon">⏳</span>
+                        <span class="skill-name">Thêm thời gian</span>
+                        <span class="skill-cost">(Mở ở Tầng 4)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="scenario-container">
+                <div class="timer-bar-container" id="timer-container" style="display: none;">
+                    <div id="timer-bar" class="timer-bar"></div>
+                </div>
+                <div class="customer-card glass-panel">
+                    <div class="customer-avatar-wrapper" id="avatar-wrapper">
+                        <div class="customer-avatar">
+                            <img src="" alt="Customer" id="customer-img">
+                        </div>
+                        <div id="customer-mood" class="customer-mood">🙂</div>
+                    </div>
+                    <div class="chat-bubble">
+                        <p id="scenario-text">...</p>
+                    </div>
+                </div>
+
+                <!-- Phase 1: Identify DISC -->
+                <div id="phase-1" class="interaction-phase active">
+                    <h3 class="phase-title">Theo bạn, khách hàng này thuộc nhóm tính cách nào?</h3>
+                    <div class="options-grid">
+                        <button class="option-btn disc-option" data-type="D">
+                            <span class="letter d-text">Nhóm D</span>
+                            <span class="desc">Thống trị / Quyết đoán</span>
+                        </button>
+                        <button class="option-btn disc-option" data-type="I">
+                            <span class="letter i-text">Nhóm I</span>
+                            <span class="desc">Ảnh hưởng / Nhiệt tình</span>
+                        </button>
+                        <button class="option-btn disc-option" data-type="S">
+                            <span class="letter s-text">Nhóm S</span>
+                            <span class="desc">Kiên định / Điềm tĩnh</span>
+                        </button>
+                        <button class="option-btn disc-option" data-type="C">
+                            <span class="letter c-text">Nhóm C</span>
+                            <span class="desc">Tuân thủ / Chi tiết</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Phase 2: Choose Response -->
+                <div id="phase-2" class="interaction-phase">
+                    <h3 class="phase-title">Cách phản hồi nào tốt nhất cho khách hàng này?</h3>
+                    <div id="response-options" class="options-list">
+                        <!-- Responses will be injected here by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback Modal -->
+        <div id="feedback-modal" class="modal">
+            <div class="modal-content glass-panel">
+                <div id="feedback-icon" class="icon-success">✓</div>
+                <h2 id="feedback-title">Chính xác!</h2>
+                <p id="feedback-text">Khách hàng nhóm D muốn thấy kết quả và hành động ngay lập tức. Câu trả lời đi thẳng vào vấn đề là lựa chọn tốt nhất.</p>
+                <button id="next-btn" class="btn primary-btn">Tiếp tục</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="screen">
+            <div class="glass-panel text-center">
+                <h2>Hoàn Thành Đào Tạo!</h2>
+                <div class="final-score-circle">
+                    <span id="final-score">4/4</span>
+                </div>
+                <p id="final-message" class="subtitle">Biểu hiện xuất sắc! Bạn đã nắm vững kỹ năng nhận diện DISC.</p>
+                
+                <div class="summary-box">
+                    <h3>Ghi nhớ:</h3>
+                    <ul class="key-takeaways">
+                        <li><strong>D:</strong> Đi thẳng vào vấn đề, đưa ra giải pháp nhanh.</li>
+                        <li><strong>I:</strong> Thân thiện, lắng nghe và nhiệt tình tương tác.</li>
+                        <li><strong>S:</strong> Đảm bảo an toàn, hướng dẫn từng bước từ từ.</li>
+                        <li><strong>C:</strong> Cung cấp chi tiết, dữ liệu và lý do rõ ràng.</li>
+                    </ul>
+                </div>
+
+                <button id="restart-btn" class="btn primary-btn mt-4">Chơi Lại <span>↺</span></button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Confetti Library for Success Effect -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
